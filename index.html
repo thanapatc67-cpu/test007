@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Quest 2D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="backdrop-shape shape-a" aria-hidden="true"></div>
+  <div class="backdrop-shape shape-b" aria-hidden="true"></div>
+
+  <main class="game-shell">
+    <header class="hud">
+      <div class="brand">
+        <h1>Computer Quest 2D</h1>
+        <p>เดินเก็บบทเรียนและตอบคำถามคอมพิวเตอร์ให้ครบ</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span>คะแนน</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>พลังชีวิต</span>
+          <strong id="lives">3</strong>
+        </div>
+        <div class="stat-box">
+          <span>ความรู้</span>
+          <strong id="knowledge">0%</strong>
+        </div>
+      </div>
+      <div class="name-panel">
+        <label for="playerNameInput">ชื่อตัวละคร</label>
+        <div class="name-row">
+          <input id="playerNameInput" type="text" maxlength="18" placeholder="เช่น CodeHero" />
+          <button id="setNameBtn" type="button">ตั้งชื่อ</button>
+        </div>
+        <small>ผู้เล่นปัจจุบัน: <strong id="currentPlayerName">นักเรียน</strong></small>
+      </div>
+    </header>
+
+    <section class="arena-wrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="เกมสอนคอมพิวเตอร์"></canvas>
+      <div class="help-chip">
+        ควบคุม: WASD / ลูกศร | เก็บชิ้นความรู้เพื่อทำแบบทดสอบ
+      </div>
+    </section>
+    <section class="join-panel" aria-label="Share game with QR code">
+      <div class="join-head">
+        <h2>Play On Other Devices</h2>
+        <p id="joinHint">Share this link and let others scan the QR code to open the game.</p>
+      </div>
+      <div class="join-row">
+        <input id="joinUrlInput" type="url" inputmode="url" placeholder="https://example.com/game/" />
+        <button id="generateQrBtn" type="button">Generate QR</button>
+        <button id="copyJoinUrlBtn" type="button">Copy Link</button>
+      </div>
+      <div class="join-preview">
+        <img id="joinQrImage" class="hidden" alt="QR code for joining this game" />
+        <a id="joinDirectLink" class="hidden" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <p id="joinStatus" class="join-status"></p>
+    </section>
+
+    <section class="leaderboard-paper" aria-label="กระดานอันดับคะแนน">
+      <div class="paper-head">
+        <h2>กระดานอันดับ</h2>
+        <button id="clearBoardBtn" type="button">ล้างอันดับ</button>
+      </div>
+      <ol id="leaderboardList" class="leaderboard-list"></ol>
+    </section>
+  </main>
+
+  <section id="quizModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h2 id="quizTitle">คำถาม</h2>
+      <p id="quizQuestion"></p>
+      <div id="quizAnswers" class="answer-list"></div>
+      <p id="quizFeedback" class="feedback"></p>
+    </div>
+  </section>
+
+  <section id="endModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h2 id="endTitle">สรุปผล</h2>
+      <p id="endMessage"></p>
+      <div class="save-row">
+        <input id="endNameInput" type="text" maxlength="18" placeholder="ชื่อตัวละครตอนบันทึกอันดับ" />
+        <button id="saveScoreBtn" type="button">บันทึกอันดับ</button>
+      </div>
+      <p id="saveScoreFeedback" class="feedback"></p>
+      <button id="restartBtn" type="button">เล่นอีกครั้ง</button>
+    </div>
+  </section>
+
+  <section id="lobbyModal" class="modal" aria-hidden="false">
+    <div class="modal-card lobby-card">
+      <h2>Waiting Room</h2>
+      <p id="lobbyMessage">Wait for players, then press Ready before starting the game.</p>
+      <p id="lobbyReadyStatus" class="lobby-ready-status"></p>
+      <div class="lobby-actions">
+        <button id="readyToggleBtn" type="button">Ready</button>
+        <button id="startGameBtn" type="button" disabled>Start Game</button>
+      </div>
+      <p id="lobbyHint" class="lobby-hint">You can still change player name before pressing Start.</p>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
+
